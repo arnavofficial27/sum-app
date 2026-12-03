@@ -1,0 +1,107 @@
+
+<html>
+    <head>
+        <title>
+            Sum Finder App
+        </title>
+        <style>
+            * {
+                font-size:30px;
+                text-align:center;
+            }
+            body {
+                background-color:linen;
+            }
+        </style>
+    </head>
+    <body>
+        <h1> Sum Finder App </h1>
+        <form onsubmit="find()">
+            <label for="num"> Enter Integer </label>
+            <input type="number"
+                   id="num"
+                   placeholder="Enter Integer"
+            />
+            <br/><br/>
+            <input type="submit"
+                   value="While Loop"/>
+            <input type="submit"
+                   value="Do While Loop"/>
+            <input type="submit"
+                   value="For Loop"/>
+        </form>
+
+        <h2 id="msg"></h2>
+
+        <script>
+            function find()
+            {
+                event.preventDefault();
+
+                let num = document.getElementById("num");
+                let msg = document.getElementById("msg");
+
+                if (num.value === "")
+                {
+                    alert("num is empty");
+                    msg.textContent = "";
+                    num.focus();
+                    return;
+                }
+
+                let n = parseInt(num.value);
+
+                if (n < 1)
+                {
+                    alert("num shud be min 1");
+                    msg.textContent = "";
+                    num.focus();
+                    return;
+                }
+
+                let action = document.activeElement.value;
+
+                let sum = 0;
+                let ans = "";
+
+                if (action === "While Loop")
+                {
+                    let i = 1;
+
+                    while(i <= n)
+                    {
+                        sum = sum + i;
+                        i = i + 1;
+                    }
+
+                    ans = "sum of first " + n + " +ve integers = " + sum;
+                    msg.textContent = ans;
+                }
+                else if (action === "Do While Loop")
+                {
+                    let i = 1;
+
+                    do
+                    {
+                        sum = sum + i;
+                        i = i + 1;
+                    }
+                    while(i <= n);
+
+                    ans = "sum of first " + n + " +ve integers = " + sum;
+                    msg.textContent = ans;
+                }
+                else if (action === "For Loop")
+                {
+                    for(let i = 1; i <= n; i = i + 1)
+                    {
+                        sum = sum + i;
+                    }
+
+                    ans = "sum of first " + n + " +ve integers = " + sum;
+                    msg.textContent = ans;
+                }
+            }
+        </script>
+    </body>
+</html>
